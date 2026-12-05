@@ -7,37 +7,28 @@ Fil rouge du cours Programmation Python (Bachelor 3, semestre 5) - Université I
 - Étape 1 : création du projet et message d'accueil.
 - Étape 2 : saisie des notes d'un étudiant et moyenne d'un module.
 - Étape 3 : menu, contrôle des notes, mention et décision.
-- **Étape 4 : découpage de l'application en fonctions.**
+- Étape 4 : découpage de l'application en fonctions.
+- **Étape 5 : les résultats d'une promotion.**
 
-## Étape 4 - Découpage en fonctions
+## Étape 5 - Les résultats d'une promotion
 
-Le script de l'étape 3 est réécrit en fonctions, sans rien changer à ce que voit l'utilisateur.
+Chaque résultat est un tuple `(matricule, nom, moyenne)`, de type `Resultat`. La promotion est une
+liste de résultats : `creer_promotion_exemple` fournit six résultats d'exemple (notes inventées)
+pour essayer l'application sans tout ressaisir.
 
-| Famille | Fonctions |
-| --- | --- |
-| Calcul (ni saisie ni affichage) | `calculer_moyenne`, `determiner_mention`, `determiner_decision` |
-| Saisie | `saisir_note` (remplace les trois boucles identiques) |
-| Affichage | `afficher_entete`, `afficher_releve`, `afficher_bareme` |
-| Coordination | `traiter_etudiant` (un étudiant), `main` (le menu) |
+Fonctions de calcul ajoutées :
 
-Toutes les fonctions ont une docstring et des annotations de type. Les seuils, les poids et les
-bornes des notes sont des constantes en tête de fichier. Le fichier se termine par
-`if __name__ == "__main__": main()`.
+- `classer` : renvoie une **nouvelle** liste triée par moyenne décroissante (`sorted`, pas `sort`) ;
+- `calculer_moyenne_classe` : moyenne générale de la promotion ;
+- `compter_decisions` : nombre d'étudiants validés, en rattrapage et ajournés.
+
+Menu : ajouter un étudiant, afficher le classement, afficher les statistiques (effectif, moyenne de
+la classe, meilleure et plus basse moyennes, décisions, taux de réussite).
 
 ```bash
 uv run main.py
 ```
 
-Les fonctions de calcul se testent dans le mode interactif, depuis le dossier du projet :
-
-```
-$ uv run python
->>> from main import calculer_moyenne, determiner_mention
->>> determiner_mention(calculer_moyenne(19, 18, 18.5))
-'Excellent'
->>> determiner_mention(9.99)
-'Insuffisant'
-```
-
-Limite connue : l'application ne traite qu'un étudiant à la fois et oublie ses notes après
-l'affichage du relevé (listes et tuples à l'étape 5).
+La promotion est créée dans `main` et transmise en argument aux fonctions : il n'y a pas de variable
+globale. Limite connue : le tuple ne garde que la moyenne (les trois notes sont perdues) ; le
+dictionnaire de l'étape 6 y remédie.
