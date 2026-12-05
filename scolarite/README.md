@@ -5,19 +5,23 @@ Fil rouge du cours Programmation Python (Bachelor 3, semestre 5) - Université I
 ## Avancement
 
 - Étape 1 : création du projet et message d'accueil.
-- **Étape 2 : saisie des notes d'un étudiant et moyenne d'un module.**
+- Étape 2 : saisie des notes d'un étudiant et moyenne d'un module.
+- **Étape 3 : menu, contrôle des notes, mention et décision.**
 
-## Étape 2 - Saisie des notes et moyenne
+## Étape 3 - Menu, contrôle des notes, mention et décision
 
-L'application demande l'identité de l'étudiant (nom, matricule), le module et trois notes, puis
-affiche la moyenne pondérée : contrôle continu 20 %, projet 20 %, examen 60 %. Les saisies de
-texte sont nettoyées dès la lecture (`strip`, `title`, `upper`) et les affichages utilisent des
-f-strings.
+- Menu qui revient après chaque opération : saisir les notes d'un étudiant, afficher le barème
+  des mentions, quitter.
+- Une note qui n'est pas comprise entre 0 et 20 est refusée et redemandée.
+- Mention selon la moyenne : Excellent (18 et plus), Très bien (16), Bien (14), Assez bien (12),
+  Passable (10), Insuffisant (moins de 10).
+- Décision : **Validé** si la moyenne atteint 10, **Rattrapage** entre 7 et 10, **Ajourné** en
+  dessous de 7.
 
 ```bash
 uv run main.py
 ```
 
-Limites connues à ce stade : une note comme 25 ou -3 est acceptée, et un texte à la place d'un
-nombre arrête le programme. Le contrôle des notes est ajouté à l'étape 3 ; la gestion des erreurs
-de saisie viendra avec les exceptions (chapitre 8).
+Limite connue : un texte à la place d'un nombre arrête encore le programme (exceptions au
+chapitre 8). Le script est long et comporte plusieurs boucles de saisie identiques : il sera
+découpé en fonctions à l'étape 4.
